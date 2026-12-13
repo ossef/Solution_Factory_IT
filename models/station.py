@@ -1,3 +1,4 @@
+# Position of a station on the map image
 class Station:
     def __init__(self, x: int, y: int, station_name: str):
         self.x: int = x
