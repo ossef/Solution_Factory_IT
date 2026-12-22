@@ -1,17 +1,29 @@
 async function showGraph() {
   const container = document.getElementById("graph");
+  const versionSelect = document.getElementById("version_select");
+  const versionValue = versionSelect.value;
+
+  const depart = document.getElementById("depart_input")
+  const arrivee = document.getElementById("arrivee_input")
 
   try {
-    const response = await fetch("/api/graph");
+    const response = await fetch("/api/graph?version="+versionValue);
     if (!response.ok) {
       throw new Error(`Graph request failed (${response.status})`);
     }
 
     const graph = await response.json();
+
+    const hasCoordinates =
+      graph.nodes.length > 0 &&
+      graph.nodes.every(node =>
+        Number.isFinite(node.x) && Number.isFinite(node.y)
+      );
     const elements = [
       ...graph.nodes.map(node => ({
-        data: { id: node.id, label: node.name },
-        position: { x: node.x, y: node.y }
+        data: { id: node.id, label: node.name, line: node.line },
+        ...(hasCoordinates
+        ? {position: { x: node.x, y: node.y }} : {})
       })),
       ...graph.edges.map(edge => ({
         data: { source: edge.from, target: edge.to, time: edge.time }
@@ -21,7 +33,7 @@ async function showGraph() {
     cytoscape({
       container,
       elements,
-      layout: { name: "preset" },
+      layout: hasCoordinates ? { name: "preset" } : {name: "cose", animate: false},
       style: [
         { selector: "node", style: {
           "label": "data(label)", "background-color": "#2563eb",

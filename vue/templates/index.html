@@ -7,6 +7,21 @@
   <body>
     <h1>Metro graph</h1>
 
+    <label for="version_select">Choisissez une version&nbsp;:</label>
+    <select name="versions" id="version_select">
+      <option value="">--Veuillez choisir une option--</option>
+      <option value="V1">Version 1</option>
+      <option value="V2">Version 2</option>x
+      <option value="V3">Version 3</option>
+    </select>
+
+    <label for="depart_input">Départ</label>
+    <input id="depart_input">
+    <label for="arrivee_input">Arrivée</label>
+    <input id="arrivee_input">
+
+    <button id="recherche_boutton">Rechercher</button>
+
     <div id="graph" style="width: 100%; height: 700px;"></div>
 
     <script src="https://unpkg.com/cytoscape/dist/cytoscape.min.js"></script>
