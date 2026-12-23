@@ -3,40 +3,66 @@
   <head>
     <meta charset="utf-8">
     <title>Graphe du métro</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
   </head>
   <body>
-    <h1>Graphe du métro</h1>
+    <main class="app-shell">
+      <header class="page-header">
+        <div>
+          <h1>Graphe du métro</h1>
+          <p>Explorez le réseau et calculez vos itinéraires.</p>
+        </div>
+        <div class="version-control">
+          <label for="version_select">Choisissez une version&nbsp;:</label>
+          <select name="version" id="version_select">
+            <option value="V1" selected>Version 1</option>
+            <option value="V2">Version 2</option>
+            <option value="V3" disabled>Version 3 — non disponible</option>
+          </select>
+        </div>
+      </header>
 
-    <label for="version_select">Choisissez une version&nbsp;:</label>
-    <select name="version" id="version_select">
-      <option value="V1" selected>Version 1</option>
-      <option value="V2">Version 2</option>
-      <option value="V3" disabled>Version 3 — non disponible</option>
-    </select>
+      <p id="graph_status" class="status-text" role="status" aria-live="polite"></p>
 
-    <p id="graph_status" role="status" aria-live="polite"></p>
+      <section class="control-panel" aria-label="Outils du graphe">
+        <form id="route_form" class="route-form">
+          <div class="field">
+            <label for="depart_input">Départ</label>
+            <input id="depart_input" name="depart" list="stations" required>
+          </div>
+          <div class="field">
+            <label for="arrivee_input">Arrivée</label>
+            <input id="arrivee_input" name="arrivee" list="stations" required>
+          </div>
+          <div class="field">
+            <label for="desired_arrival_input">Arrivée souhaitée (facultatif)</label>
+            <input id="desired_arrival_input" name="arrivee_souhaitee" type="datetime-local">
+          </div>
+          <datalist id="stations"></datalist>
+          <button id="recherche_boutton" type="submit">Rechercher</button>
+        </form>
 
-    <form id="route_form">
-      <label for="depart_input">Départ</label>
-      <input id="depart_input" name="depart" list="stations" required>
-      <label for="arrivee_input">Arrivée</label>
-      <input id="arrivee_input" name="arrivee" list="stations" required>
-      <datalist id="stations"></datalist>
-      <button id="recherche_boutton" type="submit">Rechercher</button>
-    </form>
+        <div class="graph-actions">
+          <button id="check_connectivity" type="button">Vérifier la connexité</button>
+          <button id="show_acpm" class="secondary-button" type="button">Afficher l’ACPM</button>
+        </div>
 
-    <button id="check_connectivity" type="button">Vérifier la connexité</button>
-    <p id="connectivity_message" role="status" aria-live="polite"></p>
+        <div class="results">
+          <section aria-live="polite">
+            <p id="connectivity_message" class="result-message" role="status"></p>
+            <p id="acpm_message" class="result-message" role="status"></p>
+          </section>
+          <section id="route_result" aria-live="polite">
+            <p id="route_message" class="result-message"></p>
+            <ol id="route_steps"></ol>
+          </section>
+        </div>
+      </section>
 
-    <button id="show_acpm" type="button">Afficher l’ACPM</button>
-    <p id="acpm_message" role="status" aria-live="polite"></p>
-
-    <section id="route_result" aria-live="polite">
-      <p id="route_message"></p>
-      <ol id="route_steps"></ol>
-    </section>
-
-    <div id="graph" style="width: 100%; height: 700px;"></div>
+      <section class="graph-panel" aria-label="Visualisation du graphe">
+        <div id="graph"></div>
+      </section>
+    </main>
 
     <script src="https://unpkg.com/cytoscape/dist/cytoscape.min.js"></script>
     <script src="{{ url_for('static', filename='js/graph.js') }}"></script>

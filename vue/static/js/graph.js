@@ -150,7 +150,8 @@ async function searchRoute(event) {
       body: JSON.stringify({
         version: document.getElementById("version_select").value,
         depart: document.getElementById("depart_input").value,
-        arrivee: document.getElementById("arrivee_input").value
+        arrivee: document.getElementById("arrivee_input").value,
+        arrivee_souhaitee: document.getElementById("desired_arrival_input").value
       })
     });
     const result = await readJsonResponse(response);
@@ -183,7 +184,16 @@ async function searchRoute(event) {
     });
     result.edges.forEach(id => cy.getElementById(id).addClass("route-edge"));
 
-    message.textContent = `Durée estimée : ${formatDuration(result.time_seconds)}`;
+    const durationMessage = `Durée estimée : ${formatDuration(result.time_seconds)}.`;
+    if (result.estimated_departure) {
+      const departure = new Date(result.estimated_departure);
+      const arrival = new Date(result.desired_arrival);
+      message.textContent =
+        `${durationMessage} Départ estimé : ${departure.toLocaleString("fr-FR")}. ` +
+        `Arrivée visée : ${arrival.toLocaleString("fr-FR")}.`;
+    } else {
+      message.textContent = durationMessage;
+    }
   } catch (error) {
     cy?.elements().removeClass("route-node route-edge route-start route-end");
     message.textContent = error.message;

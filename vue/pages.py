@@ -1,5 +1,7 @@
 # pages that return HTML
 
+from datetime import datetime, timedelta
+
 from flask import Flask, jsonify, render_template, request
 from services.graph_service import load_version_data, apply_dijkstra
 from algos.algos import depth_first_search, kruskal
@@ -83,6 +85,23 @@ def route():
             "code": "missing_stations",
         }), 400
 
+    desired_arrival_value = data.get("arrivee_souhaitee", "")
+    if not isinstance(desired_arrival_value, str):
+        return jsonify({
+            "error": "La date d’arrivée souhaitée doit être du texte.",
+            "code": "invalid_arrival_datetime",
+        }), 400
+
+    desired_arrival = None
+    if desired_arrival_value.strip():
+        try:
+            desired_arrival = datetime.fromisoformat(desired_arrival_value)
+        except ValueError:
+            return jsonify({
+                "error": "La date d’arrivée souhaitée est invalide.",
+                "code": "invalid_arrival_datetime",
+            }), 400
+
     version = str(data.get("version", "V1")).strip().upper()
     if version not in {"V1", "V2"}:
         return jsonify({
@@ -128,7 +147,7 @@ def route():
         f"edge-{min(first.num, second.num)}-{max(first.num, second.num)}"
         for first, second in zip(path, path[1:])
     ]
-    return jsonify({
+    response = {
         "version": version,
         "time_seconds": total_time,
         "path": [
@@ -136,7 +155,12 @@ def route():
             for node in path
         ],
         "edges": route_edges,
-    })
+    }
+    if desired_arrival is not None:
+        estimated_departure = desired_arrival - timedelta(seconds=total_time)
+        response["desired_arrival"] = desired_arrival.isoformat(timespec="minutes")
+        response["estimated_departure"] = estimated_departure.isoformat(timespec="seconds")
+    return jsonify(response)
 
 
 @app.route('/api/connectivity', methods=['POST'])
