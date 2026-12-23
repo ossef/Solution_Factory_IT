@@ -1,26 +1,40 @@
 <!doctype html>
-<html lang="en">
+<html lang="fr">
   <head>
     <meta charset="utf-8">
-    <title>Metro graph</title>
+    <title>Graphe du métro</title>
   </head>
   <body>
-    <h1>Metro graph</h1>
+    <h1>Graphe du métro</h1>
 
     <label for="version_select">Choisissez une version&nbsp;:</label>
-    <select name="versions" id="version_select">
-      <option value="">--Veuillez choisir une option--</option>
-      <option value="V1">Version 1</option>
-      <option value="V2">Version 2</option>x
-      <option value="V3">Version 3</option>
+    <select name="version" id="version_select">
+      <option value="V1" selected>Version 1</option>
+      <option value="V2">Version 2</option>
+      <option value="V3" disabled>Version 3 — non disponible</option>
     </select>
 
-    <label for="depart_input">Départ</label>
-    <input id="depart_input">
-    <label for="arrivee_input">Arrivée</label>
-    <input id="arrivee_input">
+    <p id="graph_status" role="status" aria-live="polite"></p>
 
-    <button id="recherche_boutton">Rechercher</button>
+    <form id="route_form">
+      <label for="depart_input">Départ</label>
+      <input id="depart_input" name="depart" list="stations" required>
+      <label for="arrivee_input">Arrivée</label>
+      <input id="arrivee_input" name="arrivee" list="stations" required>
+      <datalist id="stations"></datalist>
+      <button id="recherche_boutton" type="submit">Rechercher</button>
+    </form>
+
+    <button id="check_connectivity" type="button">Vérifier la connexité</button>
+    <p id="connectivity_message" role="status" aria-live="polite"></p>
+
+    <button id="show_acpm" type="button">Afficher l’ACPM</button>
+    <p id="acpm_message" role="status" aria-live="polite"></p>
+
+    <section id="route_result" aria-live="polite">
+      <p id="route_message"></p>
+      <ol id="route_steps"></ol>
+    </section>
 
     <div id="graph" style="width: 100%; height: 700px;"></div>
 

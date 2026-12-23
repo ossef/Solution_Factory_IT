@@ -61,12 +61,32 @@ def load_v2_data() -> tuple[List[Node], List[Edge]]:
     previous_time = 0
     # stop_times.txt is sorted trip by trip, in stop order
     with open(stop_times_data_path, "r", encoding="utf-8-sig") as f:
-        for row in csv.DictReader(f):
+        reader = csv.DictReader(f)
+        for row in reader:
+            required_fields = ("trip_id", "arrival_time", "stop_id")
+            missing_fields = [
+                field for field in required_fields
+                if not row.get(field)
+            ]
+            if missing_fields:
+                missing = ", ".join(missing_fields)
+                raise ValueError(
+                    f"{stop_times_data_path}, ligne {reader.line_num}: "
+                    f"champ(s) manquant(s) ({missing}); fichier GTFS incomplet ou invalide."
+                )
+
             trip_id = row["trip_id"]
             # Skip everything that is not metro
             if trip_id not in trips:
                 continue
-            name = stops[row["stop_id"]]
+
+            stop_id = row["stop_id"]
+            if stop_id not in stops:
+                raise ValueError(
+                    f"{stop_times_data_path}, ligne {reader.line_num}: "
+                    f"stop_id inconnu ({stop_id}). Vérifiez le fichier stops.txt."
+                )
+            name = stops[stop_id]
             line = trips[trip_id]
             time = time_to_seconds(row["arrival_time"])
 

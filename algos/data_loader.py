@@ -1,12 +1,13 @@
+import os
 from typing import List
 from models.node import Node
 from models.edge import Edge
 from models.station import Station
 
 # Part A: graph building from V1 data
-
-metro_data_path = "Version1/metro.txt"
-station_data_path = "Version1/pospoints.txt"
+ROOT_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
+metro_data_path = os.path.join(ROOT_DIR, "Version1/metro.txt")
+station_data_path = os.path.join(ROOT_DIR,"Version1/pospoints.txt")
 
 # Loads V1 nodes and edges from metro.txt
 def load_metro_data():
