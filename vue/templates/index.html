@@ -24,44 +24,46 @@
 
       <p id="graph_status" class="status-text" role="status" aria-live="polite"></p>
 
-      <section class="control-panel" aria-label="Outils du graphe">
-        <form id="route_form" class="route-form">
-          <div class="field">
-            <label for="depart_input">Départ</label>
-            <input id="depart_input" name="depart" list="stations" required>
-          </div>
-          <div class="field">
-            <label for="arrivee_input">Arrivée</label>
-            <input id="arrivee_input" name="arrivee" list="stations" required>
-          </div>
-          <div class="field">
-            <label for="desired_arrival_input">Arrivée souhaitée (facultatif)</label>
-            <input id="desired_arrival_input" name="arrivee_souhaitee" type="datetime-local">
-          </div>
-          <datalist id="stations"></datalist>
-          <button id="recherche_boutton" type="submit">Rechercher</button>
-        </form>
+      <div class="workspace">
+        <section class="control-panel" aria-label="Outils du graphe">
+          <form id="route_form" class="route-form">
+            <div class="field">
+              <label for="depart_input">Départ</label>
+              <input id="depart_input" name="depart" list="stations" required>
+            </div>
+            <div class="field">
+              <label for="arrivee_input">Arrivée</label>
+              <input id="arrivee_input" name="arrivee" list="stations" required>
+            </div>
+            <div class="field">
+              <label for="desired_arrival_input">Arrivée souhaitée (facultatif)</label>
+              <input id="desired_arrival_input" name="arrivee_souhaitee" type="datetime-local">
+            </div>
+            <datalist id="stations"></datalist>
+            <button id="recherche_boutton" type="submit">Rechercher</button>
+          </form>
 
-        <div class="graph-actions">
-          <button id="check_connectivity" type="button">Vérifier la connexité</button>
-          <button id="show_acpm" class="secondary-button" type="button">Afficher l’ACPM</button>
-        </div>
+          <div class="graph-actions">
+            <button id="check_connectivity" type="button">Vérifier la connexité</button>
+            <button id="show_acpm" class="secondary-button" type="button">Afficher l’ACPM</button>
+          </div>
 
-        <div class="results">
-          <section aria-live="polite">
-            <p id="connectivity_message" class="result-message" role="status"></p>
-            <p id="acpm_message" class="result-message" role="status"></p>
-          </section>
-          <section id="route_result" aria-live="polite">
-            <p id="route_message" class="result-message"></p>
-            <ol id="route_steps"></ol>
-          </section>
-        </div>
-      </section>
+          <div class="results">
+            <section aria-live="polite">
+              <p id="connectivity_message" class="result-message" role="status"></p>
+              <p id="acpm_message" class="result-message" role="status"></p>
+            </section>
+            <section id="route_result" aria-live="polite">
+              <p id="route_message" class="result-message"></p>
+              <ol id="route_steps"></ol>
+            </section>
+          </div>
+        </section>
 
-      <section class="graph-panel" aria-label="Visualisation du graphe">
-        <div id="graph"></div>
-      </section>
+        <section class="graph-panel" aria-label="Visualisation du graphe">
+          <div id="graph"></div>
+        </section>
+      </div>
     </main>
 
     <script src="https://unpkg.com/cytoscape/dist/cytoscape.min.js"></script>
